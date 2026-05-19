@@ -1,0 +1,66 @@
+<div class="text-center">
+  <div class="jumbotron custom-jumbotron p-5 rounded">
+    <h1 class="display-4">¡Bienvenido a PelículasApp!</h1>
+    <p class="lead">Aquí puedes buscar tus películas favoritas de forma fácil y rápida.</p>
+    <hr class="my-4">
+    <p>Comienza por buscar en el sistema.</p>
+    <a class="btn custom-btn" routerLink="/busqueda" role="button">Buscar Películas</a>
+  </div>
+
+  <div class="container mt-5">
+    <div class="row">
+      <!-- Tarjeta 1: Películas Recomendadas -->
+      <div class="col-md-4">
+        <div class="card custom-card">
+          <div class="card-body">
+            <div class="card-icon">🎬</div>
+            <h5 class="card-title">Películas Recomendadas</h5>
+            <p class="card-text">Descubre algunas películas recomendadas para ti, según tus gustos y las mejores valoraciones.</p>
+            <button class="btn custom-btn" (click)="irAPeliculasRecomendadas()">Ver recomendaciones</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 2: Película Más Popular -->
+      <div class="col-md-4">
+        <div class="card custom-card">
+          <div class="card-body">
+            <div class="card-icon">⭐</div>
+            <h5 class="card-title">Película Más Popular</h5>
+            <p class="card-text">Conoce la película más popular del momento. ¡No te la puedes perder!</p>
+            <button class="btn custom-btn" (click)="irAPeliculaMasPopular()">Ver más</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta 3: Series Recomendadas -->
+      <div class="col-md-4">
+        <div class="card custom-card">
+          <div class="card-body">
+            <div class="card-icon">📺</div>
+            <h5 class="card-title">Series Recomendadas</h5>
+            <p class="card-text">Explora una selección de las mejores series disponibles para que disfrutes sin parar.</p>
+            <button class="btn custom-btn" (click)="irASeriesRecomendadas()">Ver series</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container mt-5">
+    <h2 class="text-center">¿Por qué elegir PelículasApp?</h2>
+    <p class="lead text-center">En PelículasApp no solo puedes buscar películas y series, sino que también:</p>
+    <ul class="list-group">
+      <li class="list-group-item">Accede a detalles completos de cada título, incluyendo actores, directores, y más.</li>
+      <li class="list-group-item">Obtén recomendaciones personalizadas basadas en tus gustos.</li>
+      <li class="list-group-item">Consulta valoraciones y opiniones de otros usuarios.</li>
+      <li class="list-group-item">Guarda tus películas favoritas y accede a ellas fácilmente.</li>
+      <li class="list-group-item">¡Y mucho más!</li>
+    </ul>
+  </div>
+
+  <div class="container mt-5 text-center">
+    <h3>¡Prepárate para descubrir un mundo lleno de entretenimiento!</h3>
+    <p>Explora películas, series y todo lo que puedas imaginar en nuestra app.</p>
+  </div>
+</div>

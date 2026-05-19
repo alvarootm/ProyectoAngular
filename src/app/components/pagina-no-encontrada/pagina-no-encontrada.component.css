@@ -1,0 +1,230 @@
+/* ============================================
+   PÁGINA 404 - TEMA CINE PROFESIONAL
+   Estilo negro y dorado (mismo que las otras páginas)
+   ============================================ */
+
+/* Variables globales (por si no están definidas) */
+:root {
+  --cinema-black: #0a0a0a;
+  --cinema-dark: #141414;
+  --cinema-gray: #1F1F1F;
+  --cinema-light-gray: #2A2A2A;
+  --cinema-gold: #D4AF37;
+  --cinema-gold-dark: #B8960C;
+  --cinema-gold-light: #FFD700;
+  --cinema-white: #F5F5F5;
+  --cinema-text-muted: #A0A0A0;
+  --cinema-border: #333333;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.error-container {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: linear-gradient(135deg, var(--cinema-black) 0%, var(--cinema-dark) 100%);
+}
+
+/* ===== CONTENIDO DEL ERROR ===== */
+.error-content {
+  background: var(--cinema-gray);
+  border: 1px solid var(--cinema-border);
+  border-radius: 24px;
+  padding: 50px 40px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto de borde dorado animado */
+.error-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--cinema-gold), var(--cinema-gold-light), var(--cinema-gold), transparent);
+  animation: borderShine 3s ease-in-out infinite;
+}
+
+@keyframes borderShine {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.error-content:hover {
+  transform: translateY(-5px);
+  border-color: var(--cinema-gold);
+  box-shadow: 0 15px 45px rgba(212, 175, 55, 0.15);
+}
+
+/* ===== ICONO ===== */
+.error-icon {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  animation: iconBounce 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes iconBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* ===== TÍTULO ===== */
+.error-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--cinema-gold);
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+/* ===== DIVISOR DORADO ===== */
+.error-divider {
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cinema-gold), var(--cinema-gold-light));
+  margin: 20px auto;
+  border-radius: 3px;
+}
+
+/* ===== MENSAJES DE ERROR ===== */
+.error-message {
+  font-size: 1.1rem;
+  color: var(--cinema-white);
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.error-message-secondary {
+  font-size: 0.95rem;
+  color: var(--cinema-text-muted);
+  margin-bottom: 25px;
+}
+
+/* ===== CÓDIGO DE ERROR ===== */
+.error-code {
+  display: inline-block;
+  background: var(--cinema-dark);
+  color: var(--cinema-gold);
+  font-family: monospace;
+  font-size: 1.2rem;
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 40px;
+  margin-bottom: 30px;
+  border: 1px solid var(--cinema-border);
+  letter-spacing: 2px;
+}
+
+/* ===== BOTÓN PERSONALIZADO - COLOR DORADO #D4AF37 ===== */
+.custom-btn {
+  background: #D4AF37;  /* ← COLOR DORADO DIRECTAMENTE */
+  color: var(--cinema-black);
+  border: none;
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 40px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.custom-btn:hover {
+  transform: translateY(-2px);
+  background: #E5C158;  /* ← DORADO MÁS CLARO AL HOVER */
+  color: var(--cinema-black);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+  text-decoration: none;
+}
+
+.custom-btn:active {
+  transform: translateY(0);
+}
+
+/* ===== EFECTO DE CINTA DE PELÍCULA (detalle decorativo) ===== */
+.error-content::after {
+  content: '🎬 🎬 🎬';
+  position: absolute;
+  bottom: 10px;
+  right: 20px;
+  font-size: 0.7rem;
+  opacity: 0.1;
+  letter-spacing: 5px;
+  pointer-events: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .error-content {
+    padding: 35px 25px;
+  }
+
+  .error-title {
+    font-size: 1.8rem;
+  }
+
+  .error-icon {
+    font-size: 4rem;
+  }
+
+  .error-message {
+    font-size: 1rem;
+  }
+
+  .error-message-secondary {
+    font-size: 0.85rem;
+  }
+
+  .error-code {
+    font-size: 1rem;
+    padding: 6px 16px;
+  }
+
+  .custom-btn {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .error-content {
+    padding: 25px 20px;
+  }
+
+  .error-title {
+    font-size: 1.5rem;
+  }
+
+  .error-icon {
+    font-size: 3.5rem;
+  }
+
+  .error-message {
+    font-size: 0.9rem;
+  }
+
+  .error-code {
+    font-size: 0.9rem;
+  }
+}

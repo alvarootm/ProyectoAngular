@@ -1,0 +1,143 @@
+<div class="container mt-5">
+  
+  <!-- SKELETON LOADER -->
+  <div *ngIf="cargando && !pelicula" class="skeleton-card">
+    <div class="row g-0">
+      <div class="col-md-4">
+        <div class="skeleton-image"></div>
+      </div>
+      <div class="col-md-8">
+        <div class="skeleton-title"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line short"></div>
+        <div class="skeleton-line"></div>
+        <div class="skeleton-line short"></div>
+        <div class="skeleton-line"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENSAJE DE ERROR -->
+  <div *ngIf="error" class="alert alert-danger">
+    <strong>⚠️ Error:</strong> {{ error }}
+  </div>
+
+  <!-- DETALLES DE LA PELÍCULA -->
+  <div *ngIf="pelicula && !cargando" class="card shadow-lg">
+    <div class="row g-0">
+      
+      <!-- Poster -->
+      <div class="col-md-4">
+        <img [src]="pelicula.Poster" 
+             class="img-fluid rounded-start" 
+             [alt]="pelicula.Title"
+             onerror="this.src='https://via.placeholder.com/400x600?text=Poster+no+disponible'">
+      </div>
+      
+      <!-- Información -->
+      <div class="col-md-8">
+        <div class="card-body">
+          
+          <!-- Título -->
+          <h2 class="card-title">{{ pelicula.Title }}</h2>
+          
+          <!-- Metadatos principales -->
+          <p><strong>📅 Año:</strong> {{ pelicula.Year || 'No disponible' }}</p>
+          <p><strong>🎭 Género:</strong> {{ pelicula.Genre || 'No disponible' }}</p>
+          <p><strong>🎬 Director:</strong> {{ pelicula.Director || 'No disponible' }}</p>
+          <p><strong>⭐ Actores:</strong> {{ pelicula.Actors || 'No disponible' }}</p>
+          <p><strong>📖 Sinopsis:</strong> {{ pelicula.Plot || 'No disponible' }}</p>
+          
+          <!-- Calificación IMDb con estrellas -->
+          <div *ngIf="getImdbRatingNumber() > 0" class="imdb-rating">
+            <strong>⭐ IMDb:</strong>
+            <span class="stars">{{ getStars(getImdbRatingNumber()) }}</span>
+            <span class="rating-number">{{ pelicula.imdbRating }}/10</span>
+          </div>
+          
+          <!-- Metadatos adicionales -->
+          <div class="meta-grid">
+            <div class="meta-item" *ngIf="pelicula.Runtime">
+              <div class="meta-label">⏱️ Duración</div>
+              <div class="meta-value">{{ pelicula.Runtime }}</div>
+            </div>
+            <div class="meta-item" *ngIf="pelicula.Country">
+              <div class="meta-label">🌍 País</div>
+              <div class="meta-value">{{ pelicula.Country }}</div>
+            </div>
+            <div class="meta-item" *ngIf="pelicula.Language">
+              <div class="meta-label">🗣️ Idioma</div>
+              <div class="meta-value">{{ pelicula.Language }}</div>
+            </div>
+          </div>
+          
+          <!-- Calificaciones (Ratings) -->
+          <div class="ratings-container">
+            <div class="ratings-title">
+              <span>⭐ Calificaciones oficiales</span>
+            </div>
+            <div class="rating-item" *ngIf="getRating('Internet Movie Database') !== 'No disponible'">
+              <span class="rating-source">🎬 IMDb</span>
+              <span class="rating-value">{{ getRating('Internet Movie Database') }}</span>
+            </div>
+            <div class="rating-item" *ngIf="getRating('Rotten Tomatoes') !== 'No disponible'">
+              <span class="rating-source">🍅 Rotten Tomatoes</span>
+              <span class="rating-value">{{ getRating('Rotten Tomatoes') }}</span>
+            </div>
+            <div class="rating-item" *ngIf="getRating('Metacritic') !== 'No disponible'">
+              <span class="rating-source">🎮 Metacritic</span>
+              <span class="rating-value">{{ getRating('Metacritic') }}</span>
+            </div>
+          </div>
+          
+          <!-- Botonera de acciones -->
+          <div class="action-buttons">
+            <button class="btn-volver" (click)="volverABusqueda()">
+              ← Volver
+            </button>
+            <button class="btn-trailer" (click)="verTrailer()">
+              🎥 Trailer
+            </button>
+            <button class="btn-favorito" [class.favorito]="esFavorito" (click)="alternarFavorito()">
+              {{ esFavorito ? '❤️ Favorito' : '🤍 Guardar' }}
+            </button>
+            <button class="btn-compartir" (click)="compartirPelicula()">
+              📤 Compartir
+            </button>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PELÍCULAS SIMILARES -->
+  <div *ngIf="peliculasSimilares.length > 0 && !cargando" class="similares-section mt-5">
+    <h3 class="similares-title">
+      🎬 Películas similares que te pueden interesar
+    </h3>
+    <div class="row mt-4">
+      <div class="col-md-3 col-6 mb-4" *ngFor="let similar of peliculasSimilares">
+        <div class="card-similar" (click)="irADetalle(similar.imdbID)">
+          <img [src]="similar.Poster" 
+               [alt]="similar.Title"
+               onerror="this.src='https://via.placeholder.com/300x450?text=No+Poster'">
+          <div class="card-similar-body">
+            <h6>{{ similar.Title | slice:0:25 }}{{ similar.Title.length > 25 ? '...' : '' }}</h6>
+            <small>{{ similar.Year }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Skeleton para similares -->
+  <div *ngIf="cargandoSimilares && peliculasSimilares.length === 0" class="similares-section mt-5">
+    <h3 class="similares-title">🎬 Cargando recomendaciones...</h3>
+    <div class="row mt-4">
+      <div class="col-md-3 col-6 mb-4" *ngFor="let item of [1,2,3,4]">
+        <div class="skeleton-similar"></div>
+      </div>
+    </div>
+  </div>
+</div>

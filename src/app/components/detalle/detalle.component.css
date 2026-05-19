@@ -1,0 +1,447 @@
+/* ============================================
+   ESTILO DETALLES COMPLETO - TEMA CINE PROFESIONAL
+   ============================================ */
+
+/* Variables (por si no están globales) */
+:root {
+  --cinema-black: #0a0a0a;
+  --cinema-dark: #141414;
+  --cinema-gray: #1F1F1F;
+  --cinema-light-gray: #2A2A2A;
+  --cinema-gold: #D4AF37;
+  --cinema-gold-dark: #B8960C;
+  --cinema-gold-light: #FFD700;
+  --cinema-white: #F5F5F5;
+  --cinema-text-muted: #A0A0A0;
+  --cinema-border: #333333;
+}
+
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.container {
+  max-width: 1200px;
+  min-height: 80vh;
+  background-color: transparent;
+  padding: 20px;
+}
+
+/* ===== TARJETA PRINCIPAL ===== */
+.card {
+  background: var(--cinema-gray);
+  border: 1px solid var(--cinema-border);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  border-color: var(--cinema-gold);
+  box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+}
+
+/* ===== IMAGEN ===== */
+.card img {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover img {
+  transform: scale(1.02);
+}
+
+/* ===== CUERPO ===== */
+.card-body {
+  padding: 35px;
+}
+
+/* ===== TÍTULO ===== */
+.card-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--cinema-gold);
+  margin-bottom: 20px;
+  border-left: 4px solid var(--cinema-gold);
+  padding-left: 15px;
+}
+
+/* ===== TEXTO ===== */
+.card-body p {
+  font-size: 1rem;
+  color: var(--cinema-white);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.card-body p strong {
+  color: var(--cinema-gold);
+  font-weight: 600;
+  min-width: 100px;
+  display: inline-block;
+}
+
+/* ===== CALIFICACIÓN IMDb CON ESTRELLAS ===== */
+.imdb-rating {
+  background: var(--cinema-dark);
+  border-radius: 12px;
+  padding: 10px 15px;
+  margin: 15px 0;
+  display: inline-block;
+}
+
+.imdb-rating strong {
+  color: var(--cinema-gold);
+  margin-right: 10px;
+}
+
+.stars {
+  color: var(--cinema-gold);
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  margin-right: 8px;
+}
+
+.rating-number {
+  color: var(--cinema-white);
+  font-weight: 600;
+}
+
+/* ===== METADATOS ADICIONALES ===== */
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.meta-item {
+  background: var(--cinema-dark);
+  border-radius: 10px;
+  padding: 10px 15px;
+  border: 1px solid var(--cinema-border);
+}
+
+.meta-label {
+  color: var(--cinema-gold);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.meta-value {
+  color: var(--cinema-white);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ===== RATINGS CONTAINER ===== */
+.ratings-container {
+  background: var(--cinema-dark);
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin: 20px 0;
+  border: 1px solid var(--cinema-border);
+}
+
+.ratings-title {
+  color: var(--cinema-gold);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rating-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--cinema-border);
+}
+
+.rating-item:last-child {
+  border-bottom: none;
+}
+
+.rating-source {
+  color: var(--cinema-white);
+  font-weight: 500;
+}
+
+.rating-value {
+  color: var(--cinema-gold);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* ===== BOTONERA DE ACCIONES ===== */
+.action-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.btn-volver, .btn-trailer, .btn-favorito, .btn-compartir {
+  padding: 10px 25px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 40px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-volver {
+  background: linear-gradient(135deg, var(--cinema-gold) 0%, var(--cinema-gold-dark) 100%);
+  color: var(--cinema-black);
+  border: none;
+}
+
+.btn-volver:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--cinema-gold-light) 0%, var(--cinema-gold) 100%);
+  color: var(--cinema-black);
+}
+
+.btn-trailer {
+  background: transparent;
+  border: 2px solid var(--cinema-gold);
+  color: var(--cinema-gold);
+}
+
+.btn-trailer:hover {
+  background: var(--cinema-gold);
+  color: var(--cinema-black);
+  transform: translateY(-2px);
+}
+
+.btn-favorito {
+  background: transparent;
+  border: 2px solid var(--cinema-border);
+  color: var(--cinema-text-muted);
+}
+
+.btn-favorito:hover {
+  border-color: var(--cinema-gold);
+  color: var(--cinema-gold);
+  transform: translateY(-2px);
+}
+
+.btn-favorito.favorito {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: var(--cinema-gold);
+  color: var(--cinema-gold);
+}
+
+.btn-compartir {
+  background: transparent;
+  border: 1px solid var(--cinema-border);
+  color: var(--cinema-text-muted);
+}
+
+.btn-compartir:hover {
+  background: var(--cinema-light-gray);
+  color: var(--cinema-gold);
+  border-color: var(--cinema-gold);
+}
+
+/* ===== SECCIÓN DE SIMILARES ===== */
+.similares-section {
+  margin-top: 50px;
+  padding-top: 30px;
+  border-top: 1px solid var(--cinema-border);
+}
+
+.similares-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cinema-gold);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Tarjetas de películas similares */
+.card-similar {
+  background: var(--cinema-gray);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid var(--cinema-border);
+  height: 100%;
+}
+
+.card-similar:hover {
+  transform: translateY(-5px);
+  border-color: var(--cinema-gold);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+}
+
+.card-similar img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.card-similar-body {
+  padding: 12px;
+  text-align: center;
+}
+
+.card-similar-body h6 {
+  color: var(--cinema-white);
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+}
+
+.card-similar-body small {
+  color: var(--cinema-gold);
+  font-size: 0.75rem;
+}
+
+/* Skeleton para similares */
+.skeleton-similar {
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(90deg, var(--cinema-dark) 25%, var(--cinema-light-gray) 50%, var(--cinema-dark) 75%);
+  background-size: 200% 100%;
+  border-radius: 12px;
+  animation: skeleton-wave 1.5s infinite;
+}
+
+/* ===== SKELETON LOADER PRINCIPAL ===== */
+.skeleton-card {
+  background: var(--cinema-gray);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.skeleton-image {
+  width: 100%;
+  height: 400px;
+  background: linear-gradient(90deg, var(--cinema-dark) 25%, var(--cinema-light-gray) 50%, var(--cinema-dark) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.5s infinite;
+}
+
+.skeleton-title {
+  height: 32px;
+  margin: 20px;
+  background: linear-gradient(90deg, var(--cinema-dark) 25%, var(--cinema-light-gray) 50%, var(--cinema-dark) 75%);
+  background-size: 200% 100%;
+  border-radius: 8px;
+  animation: skeleton-wave 1.5s infinite;
+}
+
+.skeleton-line {
+  height: 16px;
+  margin: 15px 20px;
+  background: linear-gradient(90deg, var(--cinema-dark) 25%, var(--cinema-light-gray) 50%, var(--cinema-dark) 75%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+  animation: skeleton-wave 1.5s infinite;
+}
+
+.skeleton-line.short {
+  width: 60%;
+}
+
+@keyframes skeleton-wave {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ===== TOAST MENSAJE TEMPORAL ===== */
+.toast-mensaje {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--cinema-gold);
+  color: var(--cinema-black);
+  padding: 12px 24px;
+  border-radius: 40px;
+  font-weight: 600;
+  z-index: 1000;
+  opacity: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.toast-mensaje.mostrar {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ===== ALERTA DE ERROR ===== */
+.alert-danger {
+  background-color: rgba(220, 53, 69, 0.15);
+  border: 1px solid rgba(220, 53, 69, 0.3);
+  color: #ff6b6b;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  .card-body {
+    padding: 20px;
+  }
+
+  .card-title {
+    font-size: 1.5rem;
+  }
+
+  .card-body p {
+    font-size: 0.9rem;
+  }
+
+  .card-body p strong {
+    min-width: 80px;
+  }
+
+  .card img {
+    min-height: 300px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .btn-volver, .btn-trailer, .btn-favorito, .btn-compartir {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .meta-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rating-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+  }
+
+  .stars {
+    font-size: 1rem;
+  }
+
+  .card-similar img {
+    height: 180px;
+  }
+}

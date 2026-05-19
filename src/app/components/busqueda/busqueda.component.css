@@ -1,0 +1,509 @@
+/* ===== CONTENEDOR PRINCIPAL ===== */
+.container {
+  max-width: 1000px;
+  min-height: 90vh;
+  background-color: transparent;
+}
+
+/* ===== TÍTULO PRINCIPAL ===== */
+h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--cinema-white, #D4AF37);
+  margin-bottom: 40px;
+  position: relative;
+  display: inline-block;
+  text-align: center;
+  width: 100%;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: var(--cinema-gold, #D4AF37);
+}
+
+/* ===== LABEL DEL CAMPO ===== */
+.form-label {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--cinema-white, #F5F5F5);
+  margin-bottom: 8px;
+}
+
+/* ===== INPUT DE BÚSQUEDA ===== */
+input.form-control {
+  background-color: var(--cinema-gray, #1F1F1F);
+  border: 1px solid var(--cinema-border, #333333);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 1rem;
+  color: var(--cinema-white, #F5F5F5);
+  transition: all 0.3s ease;
+}
+
+input.form-control:focus {
+  border-color: var(--cinema-gold, #D4AF37);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+  background-color: var(--cinema-light-gray, #2A2A2A);
+  color: var(--cinema-white, #F5F5F5);
+  outline: none;
+}
+
+input.form-control::placeholder {
+  color: var(--cinema-text-muted, #A0A0A0);
+}
+
+/* ===== BOTÓN DE BÚSQUEDA ===== */
+.btn-primary {
+  background: linear-gradient(135deg, var(--cinema-gold, #D4AF37) 0%, var(--cinema-gold-dark, #B8960C) 100%);
+  color: var(--cinema-black, #0a0a0a);
+  border: none;
+  padding: 12px 32px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 40px;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, var(--cinema-gold-light, #FFD700) 0%, var(--cinema-gold, #D4AF37) 100%);
+  color: var(--cinema-black, #0a0a0a);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* ===== BOTÓN VER FAVORITOS ===== */
+.btn-favoritos-lista {
+  background: transparent;
+  border: 2px solid var(--cinema-gold, #D4AF37);
+  color: var(--cinema-gold, #D4AF37);
+  padding: 10px 25px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 40px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-favoritos-lista:hover {
+  background: var(--cinema-gold, #D4AF37);
+  color: var(--cinema-black, #0a0a0a);
+  transform: translateY(-2px);
+}
+
+.favoritos-count {
+  background: var(--cinema-gold-dark, #B8960C);
+  color: var(--cinema-white, #F5F5F5);
+  padding: 2px 8px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+}
+
+/* ===== CHIPS DE SUGERENCIAS RÁPIDAS ===== */
+.chip-sugerencia {
+  background: linear-gradient(135deg, var(--cinema-gray, #1F1F1F) 0%, var(--cinema-dark, #141414) 100%);
+  color: var(--cinema-gold, #D4AF37);
+  padding: 8px 18px;
+  border-radius: 40px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid var(--cinema-border, #333333);
+  display: inline-block;
+}
+
+.chip-sugerencia:hover {
+  background: var(--cinema-gold, #D4AF37);
+  color: var(--cinema-black, #0a0a0a);
+  transform: translateY(-2px);
+  border-color: var(--cinema-gold, #D4AF37);
+  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+}
+
+/* ===== SKELETON LOADERS ===== */
+.skeleton-card {
+  background: var(--cinema-gray, #1F1F1F);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.skeleton-image {
+  width: 100%;
+  height: 250px;
+  background: linear-gradient(90deg, var(--cinema-dark, #141414) 25%, var(--cinema-light-gray, #2A2A2A) 50%, var(--cinema-dark, #141414) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.5s infinite;
+}
+
+.skeleton-title {
+  height: 20px;
+  margin: 15px;
+  background: linear-gradient(90deg, var(--cinema-dark, #141414) 25%, var(--cinema-light-gray, #2A2A2A) 50%, var(--cinema-dark, #141414) 75%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+  animation: skeleton-wave 1.5s infinite;
+}
+
+.skeleton-text {
+  height: 12px;
+  margin: 0 15px 15px 15px;
+  width: 60%;
+  background: linear-gradient(90deg, var(--cinema-dark, #141414) 25%, var(--cinema-light-gray, #2A2A2A) 50%, var(--cinema-dark, #141414) 75%);
+  background-size: 200% 100%;
+  border-radius: 4px;
+  animation: skeleton-wave 1.5s infinite;
+}
+
+@keyframes skeleton-wave {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ===== TARJETAS DE PELÍCULAS DESTACADAS ===== */
+.card-destacada {
+  background: var(--cinema-gray, #1F1F1F);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid var(--cinema-border, #333333);
+  height: 100%;
+}
+
+.card-destacada:hover {
+  transform: translateY(-5px);
+  border-color: var(--cinema-gold, #D4AF37);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+}
+
+.card-destacada img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.card-destacada-body {
+  padding: 12px;
+  text-align: center;
+}
+
+.card-destacada-body h6 {
+  color: var(--cinema-white, #F5F5F5);
+  font-size: 0.9rem;
+  margin-bottom: 5px;
+}
+
+.card-destacada-body small {
+  color: var(--cinema-gold, #D4AF37);
+  font-size: 0.8rem;
+}
+
+/* ===== TARJETAS DE FAVORITOS ===== */
+.card-favorito {
+  background: var(--cinema-gray, #1F1F1F);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid var(--cinema-border, #333333);
+  height: 100%;
+}
+
+.card-favorito:hover {
+  transform: translateY(-5px);
+  border-color: var(--cinema-gold, #D4AF37);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.2);
+}
+
+.card-favorito img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.card-favorito-body {
+  padding: 12px;
+  text-align: center;
+}
+
+.card-favorito-body h6 {
+  color: var(--cinema-white, #F5F5F5);
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+}
+
+.card-favorito-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.card-favorito-footer small {
+  color: var(--cinema-gold, #D4AF37);
+  font-size: 0.75rem;
+}
+
+.favorito-icon {
+  color: #ff4444;
+  font-size: 0.9rem;
+}
+
+/* ===== TARJETAS DE RESULTADOS ===== */
+.card {
+  background: var(--cinema-gray, #1F1F1F);
+  border-radius: 16px;
+  border: 1px solid var(--cinema-border, #333333);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  overflow: hidden;
+  margin-bottom: 25px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: var(--cinema-gold, #D4AF37);
+  box-shadow: 0 15px 35px rgba(212, 175, 55, 0.15);
+}
+
+.card img {
+  object-fit: cover;
+  height: 100%;
+  min-height: 200px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover img {
+  transform: scale(1.02);
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--cinema-gold, #D4AF37);
+  margin-bottom: 10px;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: var(--cinema-white, #F5F5F5);
+  margin-bottom: 6px;
+}
+
+.card-text strong {
+  color: var(--cinema-gold, #D4AF37);
+}
+
+/* ===== BOTÓN FAVORITO EN TARJETA ===== */
+.btn-favorito-card {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 5px;
+  line-height: 1;
+}
+
+.btn-favorito-card:hover {
+  transform: scale(1.1);
+}
+
+.btn-favorito-card.favorito {
+  color: #ff4444;
+}
+
+/* ===== BOTÓN VER DETALLES ===== */
+.btn-ver-detalles {
+  background: transparent;
+  border: 2px solid var(--cinema-gold, #D4AF37);
+  color: var(--cinema-gold, #D4AF37);
+  padding: 6px 16px;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.btn-ver-detalles:hover {
+  background: var(--cinema-gold, #D4AF37);
+  color: var(--cinema-black, #0a0a0a);
+  text-decoration: none;
+}
+
+/* ===== BOTÓN LIMPIAR ===== */
+.btn-limpiar {
+  background: transparent;
+  border: 1px solid var(--cinema-border, #333333);
+  color: var(--cinema-text-muted, #A0A0A0);
+  padding: 6px 14px;
+  border-radius: 40px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-limpiar:hover {
+  background: var(--cinema-gold, #D4AF37);
+  color: var(--cinema-black, #0a0a0a);
+  border-color: var(--cinema-gold, #D4AF37);
+}
+
+/* ===== SPINNER DE CARGA ===== */
+.spinner-container {
+  text-align: center;
+  padding: 40px;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--cinema-border, #333333);
+  border-top: 3px solid var(--cinema-gold, #D4AF37);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== ALERTA DE ERROR ===== */
+.alert-danger {
+  background-color: rgba(220, 53, 69, 0.15);
+  border: 1px solid rgba(220, 53, 69, 0.3);
+  color: #ff6b6b;
+  border-radius: 12px;
+  padding: 15px;
+  margin-top: 20px;
+  text-align: center;
+}
+
+/* ===== SIN RESULTADOS ===== */
+.sin-resultados {
+  background: var(--cinema-dark, #141414);
+  border-radius: 16px;
+  padding: 40px;
+  border: 1px solid var(--cinema-border, #333333);
+}
+
+/* ===== TOAST MENSAJE TEMPORAL ===== */
+.toast-mensaje {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--cinema-gold, #D4AF37);
+  color: var(--cinema-black, #0a0a0a);
+  padding: 10px 20px;
+  border-radius: 40px;
+  font-weight: 600;
+  z-index: 1000;
+  opacity: 0;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.toast-mensaje.mostrar {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ===== UTILIDADES ===== */
+.gap-2 {
+  gap: 10px;
+}
+
+/* ===== RESPONSIVE MÓVIL ===== */
+@media (max-width: 768px) {
+  .container {
+    padding: 15px;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  .card-body {
+    padding: 12px;
+  }
+
+  .card-text {
+    font-size: 0.8rem;
+  }
+
+  .btn-primary {
+    padding: 10px 24px;
+    font-size: 0.9rem;
+    min-width: 100%;
+  }
+
+  .chip-sugerencia {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+  }
+
+  .skeleton-image, .card-destacada img, .card-favorito img {
+    height: 180px;
+  }
+
+  .btn-ver-detalles {
+    padding: 5px 12px;
+    font-size: 0.75rem;
+  }
+
+  .card img {
+    min-height: 150px;
+  }
+
+  .btn-favoritos-lista {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+  }
+
+  .btn-favorito-card {
+    font-size: 1.2rem;
+  }
+
+  .card-favorito-body h6 {
+    font-size: 0.75rem;
+  }
+
+  .card-destacada-body h6 {
+    font-size: 0.75rem;
+  }
+}
